@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.plaidpantsemporium.com/sitemap.xml
+Sitemap: https://plaidpantsemporium.com/sitemap.xml
