@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Unlisted page: keep it out of search engines and out of the site nav. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Happy 56th, Andy | Plaid Pants Emporium</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Limelight&family=Special+Elite&family=Oswald:wght@300;400;700&display=swap');
+
+    :root { --avocado:#6b7c2e; --harvest-gold:#d4a017; --burnt-orange:#cc5500; --chocolate:#3b1a08; --cream:#f5e6c8; --mustard:#e3b505; --olive:#808000; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+
+    body {
+      background-color:var(--chocolate);
+      background-image:
+        repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(212,160,23,.08) 20px,rgba(212,160,23,.08) 40px),
+        repeating-linear-gradient(-45deg,transparent,transparent 20px,rgba(107,124,46,.08) 20px,rgba(107,124,46,.08) 40px);
+      font-family:'Special Elite','Courier New',serif;
+      color:var(--cream);
+    }
+
+    /* ===== HEADER (matches index.html) ===== */
+    header { background:var(--burnt-orange); border-bottom:8px solid var(--harvest-gold); border-top:8px solid var(--harvest-gold); text-align:center; padding:24px 20px 18px; position:relative; overflow:hidden; }
+    header::before { content:''; position:absolute; inset:0; background-image: repeating-linear-gradient(0deg,transparent,transparent 8px,rgba(0,0,0,.1) 8px,rgba(0,0,0,.1) 9px), repeating-linear-gradient(90deg,transparent,transparent 8px,rgba(0,0,0,.1) 8px,rgba(0,0,0,.1) 9px); pointer-events:none; }
+    .logo { font-family:'Alfa Slab One',Georgia,serif; font-size:clamp(2.2rem,7vw,5rem); color:var(--cream); text-shadow:4px 4px 0 var(--chocolate),7px 7px 0 rgba(0,0,0,.3); letter-spacing:2px; line-height:1.1; position:relative; }
+    .logo span { color:var(--harvest-gold); }
+    .logo a { text-decoration:none; color:inherit; }
+    .tagline { font-family:'Limelight',Georgia,cursive; font-size:clamp(.85rem,2.5vw,1.2rem); color:var(--mustard); margin-top:8px; letter-spacing:3px; text-transform:uppercase; position:relative; }
+    .established { font-size:.75rem; color:var(--cream); opacity:.7; margin-top:6px; letter-spacing:4px; text-transform:uppercase; position:relative; }
+
+    nav { background:var(--avocado); padding:10px 0; text-align:center; border-bottom:4px solid var(--harvest-gold); }
+    nav a { color:var(--cream); text-decoration:none; margin:0 10px; font-family:'Oswald',Arial,sans-serif; font-weight:700; font-size:.82rem; letter-spacing:2px; text-transform:uppercase; transition:color .2s; display:inline-block; }
+    nav a:hover { color:var(--mustard); }
+
+    .hero-banner { background:var(--mustard); color:var(--chocolate); text-align:center; padding:14px 20px; font-family:'Oswald',Arial,sans-serif; font-size:clamp(.9rem,3vw,1.1rem); font-weight:700; letter-spacing:1px; border-bottom:4px dashed var(--burnt-orange); animation:flash 3s infinite; }
+    @keyframes flash { 0%,100% { background:var(--mustard); } 50% { background:var(--harvest-gold); } }
+
+    .container { max-width:1000px; margin:0 auto; padding:40px 20px; }
+    .section-header { font-family:'Limelight',Georgia,cursive; font-size:clamp(1.4rem,4vw,2.2rem); color:var(--harvest-gold); text-align:center; margin:40px 0 10px; text-shadow:2px 2px 0 var(--chocolate); letter-spacing:2px; }
+    .section-header.first { margin-top:0; font-size:clamp(1.8rem,6vw,3rem); }
+    .subtitle { text-align:center; font-size:.95rem; color:rgba(245,230,200,.7); margin-bottom:10px; font-style:italic; line-height:1.6; }
+    .divider { text-align:center; color:var(--burnt-orange); font-size:1.5rem; margin:10px 0 30px; letter-spacing:6px; }
+
+    /* ===== CALLOUT ===== */
+    .callout-box { background:var(--avocado); border:5px double var(--harvest-gold); padding:28px 32px; text-align:center; margin:0 0 20px; }
+    .callout-box h3 { font-family:'Limelight',Georgia,cursive; font-size:1.5rem; color:var(--mustard); margin-bottom:12px; }
+    .callout-box p { font-size:.95rem; line-height:1.7; color:var(--cream); }
+    .callout-box p + p { margin-top:12px; }
+
+    /* ===== PRODUCT CARDS (matches index.html) ===== */
+    .product-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px; margin-bottom:20px; }
+    .product-card { background:var(--cream); color:var(--chocolate); border:4px solid var(--harvest-gold); border-radius:4px; overflow:hidden; box-shadow:6px 6px 0 var(--harvest-gold); transition:transform .15s, box-shadow .15s; display:flex; flex-direction:column; }
+    .product-card:hover { transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--harvest-gold); }
+    .product-swatch { height:140px; position:relative; overflow:hidden; }
+    .product-info { padding:14px 16px 18px; display:flex; flex-direction:column; flex:1; }
+    .product-name { font-family:'Oswald',Arial,sans-serif; font-weight:700; font-size:1.05rem; color:var(--chocolate); margin-bottom:5px; text-transform:uppercase; letter-spacing:1px; }
+    .product-desc { font-size:.82rem; color:#5a3a1a; line-height:1.5; margin-bottom:12px; flex:1; }
+    .product-footer { display:flex; align-items:center; justify-content:space-between; }
+    .price { font-family:'Alfa Slab One',Georgia,serif; font-size:1.3rem; color:var(--burnt-orange); }
+    .buy-btn { background:var(--burnt-orange); color:var(--cream); border:2px solid var(--chocolate); padding:7px 14px; font-family:'Oswald',Arial,sans-serif; font-weight:700; font-size:.8rem; letter-spacing:1px; text-transform:uppercase; cursor:pointer; transition:background .2s; }
+    .buy-btn:hover { background:var(--chocolate); }
+    .inventory-badge { margin-top:8px; font-family:'Oswald',Arial,sans-serif; font-size:.75rem; letter-spacing:1px; color:#8a6a3a; }
+
+    /* The Fossil: limestone grey with an amber overcheck */
+    .swatch-fossil {
+      background-color:#8a8375;
+      background-image:
+        repeating-linear-gradient(0deg,transparent,transparent 14px,rgba(212,160,23,.6) 14px,rgba(212,160,23,.6) 18px),
+        repeating-linear-gradient(90deg,transparent,transparent 14px,rgba(212,160,23,.6) 14px,rgba(212,160,23,.6) 18px),
+        repeating-linear-gradient(0deg,transparent,transparent 6px,rgba(59,26,8,.22) 6px,rgba(59,26,8,.22) 8px),
+        repeating-linear-gradient(90deg,transparent,transparent 6px,rgba(59,26,8,.22) 6px,rgba(59,26,8,.22) 8px);
+    }
+    /* The Long Haul: navy with a gold overcheck */
+    .swatch-longhaul {
+      background-color:#1a1a5e;
+      background-image:
+        repeating-linear-gradient(0deg,transparent,transparent 16px,rgba(255,200,0,.5) 16px,rgba(255,200,0,.5) 20px),
+        repeating-linear-gradient(90deg,transparent,transparent 16px,rgba(255,200,0,.5) 16px,rgba(255,200,0,.5) 20px),
+        repeating-linear-gradient(0deg,transparent,transparent 7px,rgba(255,100,0,.3) 7px,rgba(255,100,0,.3) 9px),
+        repeating-linear-gradient(90deg,transparent,transparent 7px,rgba(255,100,0,.3) 7px,rgba(255,100,0,.3) 9px);
+    }
+    /* The Sister's Regards: black and white habit check, one stripe raised */
+    .swatch-sister {
+      background-color:#1c1c1c;
+      background-image:
+        repeating-linear-gradient(0deg,transparent,transparent 12px,rgba(255,255,255,.75) 12px,rgba(255,255,255,.75) 16px),
+        repeating-linear-gradient(90deg,transparent,transparent 12px,rgba(255,255,255,.75) 12px,rgba(255,255,255,.75) 16px);
+    }
+    .swatch-sister::after { content:''; position:absolute; left:50%; bottom:0; width:14px; height:112px; margin-left:-7px; background:var(--burnt-orange); border:2px solid var(--cream); border-bottom:none; border-radius:7px 7px 0 0; }
+
+    /* ===== THE LIST (uses the sizing-guide table style) ===== */
+    .size-chart { background:var(--cream); color:var(--chocolate); border:4px solid var(--burnt-orange); padding:24px; margin-bottom:20px; }
+    .size-chart h3 { font-family:'Limelight',Georgia,cursive; color:var(--burnt-orange); font-size:1.2rem; margin-bottom:16px; text-align:center; }
+    .size-chart table { width:100%; border-collapse:collapse; font-size:.88rem; }
+    .size-chart th { background:var(--burnt-orange); color:var(--cream); padding:8px 12px; font-family:'Oswald',Arial,sans-serif; font-weight:700; letter-spacing:1px; text-transform:uppercase; text-align:left; }
+    .size-chart td { padding:9px 12px; border-bottom:1px solid rgba(59,26,8,.2); line-height:1.5; vertical-align:top; }
+    .size-chart tr:nth-child(even) td { background:rgba(204,85,0,.08); }
+    .size-chart td.struck { text-decoration:line-through; text-decoration-color:var(--burnt-orange); text-decoration-thickness:2px; }
+    .size-chart .fineprint { font-size:.75rem; margin-top:12px; color:#5a3a1a; }
+
+    /* ===== HALL OF FAME ENTRY (matches hall-of-fame.html) ===== */
+    .entry { background:var(--cream); color:var(--chocolate); border:4px solid var(--harvest-gold); box-shadow:6px 6px 0 var(--harvest-gold); margin-bottom:32px; display:grid; grid-template-columns:1fr 3fr; }
+    @media(max-width:600px){ .entry { grid-template-columns:1fr; } nav a { margin:0 8px; font-size:.75rem; } }
+    .entry-label { background:var(--burnt-orange); color:var(--cream); padding:24px 20px; display:flex; flex-direction:column; justify-content:center; }
+    .entry-number { font-family:'Alfa Slab One',Georgia,serif; font-size:2.5rem; color:var(--harvest-gold); line-height:1; }
+    .entry-name { font-family:'Oswald',Arial,sans-serif; font-weight:700; font-size:1rem; letter-spacing:1px; text-transform:uppercase; margin-top:6px; }
+    .entry-city { font-size:.8rem; opacity:.8; margin-top:2px; }
+    .entry-pant { font-family:'Oswald',Arial,sans-serif; font-size:.75rem; letter-spacing:2px; text-transform:uppercase; margin-top:8px; color:var(--mustard); }
+    .entry-body { padding:24px; }
+    .entry-story { font-size:.95rem; line-height:1.7; color:#3b1a08; margin-bottom:12px; }
+    .entry-signoff { font-size:.95rem; color:#3b1a08; margin-bottom:16px; }
+    .harold-note { background:#f0d8a8; border-left:4px solid var(--burnt-orange); padding:10px 14px; font-style:italic; font-size:.85rem; color:#5a3a1a; }
+    .harold-note::before { content:'Harold:'; font-style:normal; font-family:'Oswald',Arial,sans-serif; font-weight:700; font-size:.75rem; letter-spacing:1px; text-transform:uppercase; color:var(--burnt-orange); display:block; margin-bottom:4px; }
+
+    /* ===== FOOTER (matches index.html) ===== */
+    footer { background:var(--chocolate); border-top:8px solid var(--burnt-orange); text-align:center; padding:30px 20px; font-size:.8rem; color:rgba(245,230,200,.5); }
+    footer .footer-logo { font-family:'Alfa Slab One',Georgia,serif; font-size:1.4rem; color:var(--harvest-gold); margin-bottom:10px; }
+    footer p { line-height:1.8; }
+    footer a { color:var(--burnt-orange); text-decoration:none; }
+    .stamp { display:inline-block; border:3px solid var(--harvest-gold); color:var(--harvest-gold); font-family:'Oswald',Arial,sans-serif; font-size:.65rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; padding:4px 10px; margin:8px 4px 0; transform:rotate(-2deg); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo"><a href="index.html"><span>Plaid</span> Pants <span>Emporium</span></a></div>
+    <div class="tagline">America's Finest Trousers Since 1971</div>
+    <div class="established">★ Est. 1971 · Macomb, Illinois ★</div>
+  </header>
+
+  <nav>
+    <a href="index.html">Men's</a>
+    <a href="index.html">Women's</a>
+    <a href="index.html">Leisure Wear</a>
+    <a href="index.html">Sale Room</a>
+    <a href="our-story.html">Our Story</a>
+    <a href="plaid-finder.html">Plaid Finder</a>
+    <a href="hall-of-fame.html">Hall of Fame</a>
+    <a href="complaint-box.html">Complaint Box</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+
+  <div class="hero-banner">
+    ★ SPECIAL NOTICE: ONE (1) CUSTOMER HAS TURNED 56 · THE EMPORIUM IS OBSERVING THE OCCASION ★
+  </div>
+
+  <div class="container">
+
+    <h2 class="section-header first">Happy 56th Birthday, Andy</h2>
+    <p class="subtitle">A commemorative page, commissioned by his younger brother and approved by Harold.<br>Posted without consulting the honoree.</p>
+    <div class="divider">◆ ◆ ◆</div>
+
+    <div class="callout-box">
+      <h3>A Statement from the Emporium</h3>
+      <p>The Plaid Pants Emporium opened its doors in 1971. Andy arrived on December 25, 1970. He is the only customer on record who predates the store. He has been wearing pants longer than we have been selling them, and we have reviewed his technique and found it sound.</p>
+      <p>Fifty-six years is a long time to do anything. We are told he has done a good many things well in that time, and that the people around him are better for it. The Emporium extends its congratulations and asks only that he keep going.</p>
+    </div>
+
+    <h2 class="section-header">The 56th Birthday Collection</h2>
+    <p class="subtitle">Three pants. One per card. If you have not opened all three cards, stop reading and go do that.</p>
+    <div class="divider">◆ ◆ ◆</div>
+
+    <div class="product-grid">
+
+      <div class="product-card">
+        <div class="product-swatch swatch-fossil"></div>
+        <div class="product-info">
+          <div class="product-name">The Fossil</div>
+          <div class="product-desc">Limestone grey with an amber overcheck. Laid down in 1970 and still holding its shape. A fossil is what remains after everything softer has given up. We mean the term as a commendation, and so did the card.</div>
+          <div class="product-footer">
+            <span class="price">$56.00</span>
+            <button class="buy-btn" data-done="Already His">One of One</button>
+          </div>
+          <div class="inventory-badge">1 in existence. Not for sale.</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-swatch swatch-longhaul"></div>
+        <div class="product-info">
+          <div class="product-name">The Long Haul</div>
+          <div class="product-desc">Deep navy with a gold overcheck. Cut for the man who may now strike "dying young" from his list of concerns. Permanent press. Guaranteed for another fifty-six years or your money back.</div>
+          <div class="product-footer">
+            <span class="price">$19.70</span>
+            <button class="buy-btn" data-done="Warranty Active">Add to Cart</button>
+          </div>
+          <div class="inventory-badge">Built to last. Evidently.</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-swatch swatch-sister"></div>
+        <div class="product-info">
+          <div class="product-name">The Sister's Regards</div>
+          <div class="product-desc">Black and white habit check with a single stripe, raised. Inspired by a nun of our acquaintance who has a message for you. The gesture is hers. The affection behind it is the family's.</div>
+          <div class="product-footer">
+            <span class="price">$12.25</span>
+            <button class="buy-btn" data-done="Bless You Too">Add to Cart</button>
+          </div>
+          <div class="inventory-badge">She does not take returns.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <h2 class="section-header">The List, As Amended</h2>
+    <p class="subtitle">The Emporium has reviewed the list of things to worry about. Our findings follow.</p>
+    <div class="divider">◆ ◆ ◆</div>
+
+    <div class="size-chart">
+      <h3>Things To Worry About (Rev. 56)</h3>
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="struck">Dying young</td><td>Struck from the list, effective December 25. No further action is required of the customer.</td></tr>
+          <tr><td>Being called a fossil</td><td>Confirmed. See card one. See also: the compliment contained in it.</td></tr>
+          <tr><td>The nun's opinion</td><td>Noted. Not binding. She is fond of you.</td></tr>
+          <tr><td>Running out of plaid</td><td>Not possible. We have checked the back room.</td></tr>
+          <tr><td>Getting older</td><td>Ongoing. We recommend it over the alternative, and we recommend doing it loudly.</td></tr>
+        </tbody>
+      </table>
+      <p class="fineprint">* All remaining items have been reviewed and found to be mostly not worth it.</p>
+    </div>
+
+    <h2 class="section-header">The Customer Hall of Fame</h2>
+    <p class="subtitle">One entry, added out of sequence, by order of the management.</p>
+    <div class="divider">◆ ◆ ◆</div>
+
+    <div class="entry">
+      <div class="entry-label">
+        <div class="entry-number">56</div>
+        <div class="entry-name">Andy</div>
+        <div class="entry-city">Customer since before we opened</div>
+        <div class="entry-pant">The Fossil</div>
+      </div>
+      <div class="entry-body">
+        <!-- NATHAN: this letter is yours. Edit freely; it is the one sincere thing on the page. -->
+        <p class="entry-story">"Andy, you got here first, so I have never known a world without you in it. I have no interest in trying one. Three cards was the minimum required to say so properly. Happy birthday."</p>
+        <p class="entry-signoff">Nathan</p>
+        <div class="harold-note">The younger brother mailed three cards, one of them featuring a nun. That is how this family says it. We have filed the letter under Things That Are True.</div>
+      </div>
+    </div>
+
+    <!--
+      OPTIONAL SLOTS (not rendered until you uncomment them).
+
+      1) True stories. Copy this block once per story. Use only things that happened.
+
+      <div class="entry">
+        <div class="entry-label">
+          <div class="entry-number">01</div>
+          <div class="entry-name">Exhibit A</div>
+          <div class="entry-city">YEAR OR PLACE</div>
+          <div class="entry-pant">SHORT TITLE</div>
+        </div>
+        <div class="entry-body">
+          <p class="entry-story">THE STORY, IN TWO OR THREE SENTENCES.</p>
+          <div class="harold-note">HAROLD'S ONE-LINE VERDICT.</div>
+        </div>
+      </div>
+
+      2) Last year's roast, as archival audio. Put the file in the repo as roast-2025.m4a.
+
+      <div class="callout-box">
+        <h3>From the Archive: The 2025 Proceedings</h3>
+        <p>Last year the family roasted him. The Emporium kept the tape.</p>
+        <p><audio controls preload="none" src="roast-2025.m4a"></audio></p>
+      </div>
+    -->
+
+  </div>
+
+  <footer>
+    <div class="footer-logo">Plaid Pants Emporium</div>
+    <p>
+      129 N Randolph St · Macomb, Illinois 61455 · (309) 555-0174<br>
+      Open Mon–Sat 9:00 AM to 5:30 PM · Closed Sundays, most federal holidays, and December 25, for obvious reasons<br>
+      <a href="mailto:info@peregrinarc.com">info@plaidpantsemporium.com</a> · <a href="hall-of-fame.html">Hall of Fame</a> · <a href="ask-harold.html">Ask Harold</a> · <a href="guestbook.html">Guestbook</a>
+    </p>
+    <div>
+      <span class="stamp">Since 1971</span>
+      <span class="stamp">Andy Since 1970</span>
+      <span class="stamp">Polyester Proud</span>
+    </div>
+    <p style="margin-top:18px; font-size:0.7rem; opacity:0.5">
+      © 1974 Plaid Pants Emporium. All rights reserved. This page is not linked from anywhere on the site.<br>
+      If you are reading it, somebody loves you enough to mail you a nun.
+    </p>
+  </footer>
+
+  <script>
+    // Each button answers once, in character.
+    document.querySelectorAll('.buy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        btn.textContent = btn.getAttribute('data-done');
+        btn.disabled = true;
+        btn.style.background = 'var(--avocado)';
+        btn.style.cursor = 'default';
+      });
+    });
+  </script>
+
+</body>
+</html>
